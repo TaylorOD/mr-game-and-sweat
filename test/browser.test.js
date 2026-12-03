@@ -58,12 +58,26 @@ async function run(base) {
     await test(`newsletter is usable on ${name}`, async (page) => {
       await page.setViewportSize({ width, height });
       await page.goto(base);
+      const toggle = page.locator('.newsletter-toggle');
+      const panel = page.locator('#newsletter-panel');
+      assert.strictEqual(await panel.isVisible(), false);
+      await toggle.click();
+      assert.strictEqual(await toggle.getAttribute('aria-expanded'), 'true');
+      assert.strictEqual(await page.locator('#EMAIL').evaluate(e => e === document.activeElement), true);
       const form = page.locator('#sib-form');
       assert.strictEqual(await form.count(), 1);
       assert.ok((await form.getAttribute('action')).startsWith('https://2096c721.sibforms.com/serve/'));
       assert.strictEqual(await form.locator('[name="email_address_check"]').count(), 1);
       await page.locator('#EMAIL').fill('invalid');
       assert.strictEqual(await page.locator('#EMAIL').evaluate(e => e.checkValidity()), false);
+      await page.keyboard.press('Escape');
+      assert.strictEqual(await panel.isVisible(), false);
+      assert.strictEqual(await toggle.evaluate(e => e === document.activeElement), true);
+      await toggle.click();
+      assert.strictEqual(await page.locator('#EMAIL').inputValue(), 'invalid');
+      await page.locator('.newsletter-close').click();
+      assert.strictEqual(await panel.isVisible(), false);
+      await toggle.click();
       await page.locator('#EMAIL').fill('');
       await page.locator('#EMAIL').blur();
       await page.locator('.newsletter').scrollIntoViewIfNeeded();

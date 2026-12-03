@@ -1,7 +1,9 @@
 <!-- Public Brevo form endpoint; list membership and double opt-in are configured in Brevo. -->
-<section class="newsletter" aria-labelledby="newsletter-title">
-  <h2 id="newsletter-title">New games. Better workouts.</h2>
-  <p>Get new reviews and guides for gaming while you exercise. Confirm your email to subscribe. Unsubscribe anytime.</p>
+<button class="newsletter-toggle" type="button" aria-expanded="false" aria-controls="newsletter-panel" hidden>Email updates <span aria-hidden="true">+</span></button>
+<section id="newsletter-panel" class="newsletter" aria-labelledby="newsletter-title">
+  <button class="newsletter-close" type="button" aria-label="Close email updates" hidden>&times;</button>
+  <h2 id="newsletter-title">Get the weekly reviews</h2>
+  <p>New reviews and guides. Once a week.</p>
   <div id="sib-form-container" class="sib-form-container">
     <div id="error-message" class="sib-form-message-panel" role="alert"><span class="sib-form-message-panel__inner-text">Your subscription could not be saved. Please try again.</span></div>
     <div id="success-message" class="sib-form-message-panel" role="status" aria-live="polite"><span class="sib-form-message-panel__inner-text">Check your inbox and click the confirmation link to finish subscribing. If it does not arrive, check spam or try again.</span></div>
@@ -23,7 +25,7 @@
       </form>
     </div>
   </div>
-  <p id="newsletter-privacy" class="small">We use Brevo to manage subscriptions. <a href="/privacy-policy/">Privacy policy</a>. Every newsletter includes an unsubscribe link.</p>
+  <p id="newsletter-privacy" class="small">Confirm your email to subscribe. <a href="/privacy-policy/">Privacy policy</a>. Unsubscribe anytime.</p>
 </section>
 <script>
   window.REQUIRED_CODE_ERROR_MESSAGE = 'Please choose a country code';
@@ -38,3 +40,5 @@
   var AUTOHIDE = false;
 </script>
 <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
+
+<script defer src="{{ "/assets/js/newsletter.js" | relative_url }}"></script>
