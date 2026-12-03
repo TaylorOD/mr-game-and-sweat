@@ -1,0 +1,80 @@
+# These are only built in a temporary test site.
+- slug: new-review
+  title: 'Fresh & fun <review>'
+  date: '2026-12-04T10:00:00Z'
+  categories: [review, game]
+  body: |
+    A **short** review with [a link](https://example.com) & a little fun.
+
+    FULL ARTICLE SHOULD NEVER APPEAR IN THE FEED.
+- slug: new-guide
+  title: New guide
+  date: '2026-12-04T11:00:00Z'
+  categories: [guide]
+  excerpt: 'A <strong>concise</strong> guide & a useful link.'
+  body: A much longer guide that belongs on the website.
+- slug: edited-old-review
+  title: Old review edited today
+  date: '2026-11-01T10:00:00Z'
+  last_modified_at: '2026-12-04T12:00:00Z'
+  categories: [review, game]
+  body: This edit is not a new publication.
+- slug: backdated-review
+  title: Backdated review added today
+  date: '2026-11-02T00:12:00Z'
+  added: '2026-12-04'
+  last_modified_at: '2026-12-04'
+  categories: [review, game]
+  body: Matches the real generator backfill format.
+- slug: recent-backfill
+  title: Backfill after the cutoff
+  date: '2026-12-03T10:00:00Z'
+  added: '2026-12-04'
+  last_modified_at: '2026-12-04'
+  categories: [review, game]
+  body: A cutoff alone would let this through.
+- slug: opted-out
+  title: Excluded review
+  date: '2026-12-04T10:00:00Z'
+  newsletter_exclude: true
+  categories: [review, game]
+  body: Keep this out of email.
+- slug: quoted-opt-out
+  title: Excluded guide
+  date: '2026-12-04T10:00:00Z'
+  newsletter_exclude: 'true'
+  categories: [guide]
+  body: Also handle an accidentally quoted flag.
+- slug: cutoff-boundary
+  title: At the launch cutoff
+  date: '2026-12-03T00:00:00Z'
+  newsletter_exclude: false
+  categories: [guide]
+  body: Include the exact cutoff.
+- slug: before-cutoff
+  title: Before the launch cutoff
+  date: '2026-12-02T23:59:59Z'
+  categories: [guide]
+  body: Exclude one second before launch.
+- slug: future-review
+  title: Not published yet
+  date: '2026-12-25T10:00:00Z'
+  categories: [review, game]
+  body: Even a future enabled build must not include this early.
+- slug: unrelated-post
+  title: Site housekeeping
+  date: '2026-12-04T10:00:00Z'
+  categories: [announcement]
+  body: This is not a review or guide.
+- slug: long-excerpt
+  title: Long excerpt
+  date: '2026-12-04T12:00:00Z'
+  newsletter_id: 'urn:mrgameandsweat:guide:long-excerpt'
+  categories: [guide]
+  excerpt: >
+    This guide has a long introduction that should stay short in an email.
+    Readers can follow the link if they want the rest of the article.
+    We do not need every detail in the digest because the full guide lives on the site.
+    More words here make sure this fixture really crosses the character limit.
+    This final sentence should be cut off before it can turn the digest into a full article.
+  body: FULL ARTICLE SHOULD NEVER APPEAR IN THE FEED.

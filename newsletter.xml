@@ -1,0 +1,36 @@
+---
+layout: null
+permalink: /newsletter.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.title | xml_escape }}</title>
+    <link>{{ '/' | absolute_url | xml_escape }}</link>
+    <description>New reviews and guides from Mr. Game and Sweat.</description>
+    <language>en-us</language>
+    <atom:link href="{{ page.url | absolute_url | xml_escape }}" rel="self" type="application/rss+xml" />
+    {%- comment -%}No build or edit timestamps. Missing cutoff means no items.{%- endcomment -%}
+    {%- if site.newsletter.launch_cutoff -%}
+      {%- assign cutoff = site.newsletter.launch_cutoff | date: '%s' | plus: 0 -%}
+      {%- assign now = site.time | date: '%s' | plus: 0 -%}
+      {%- for post in site.posts -%}
+        {%- assign published = post.date | date: '%s' | plus: 0 -%}
+        {%- assign excluded = post.newsletter_exclude | append: '' | downcase -%}
+        {%- if post.categories contains 'review' or post.categories contains 'guide' -%}
+          {%- if published >= cutoff and published <= now and post.added == nil and excluded != 'true' -%}
+            {%- assign article_url = post.url | absolute_url -%}
+    <item>
+      <title>{{ post.title | xml_escape }}</title>
+      <link>{{ article_url | xml_escape }}</link>
+      <guid isPermaLink="false">{{ post.newsletter_id | default: article_url | xml_escape }}</guid>
+      <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
+      <description>{{ post.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 320 | xml_escape }}</description>
+    </item>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif %}
+  </channel>
+</rss>

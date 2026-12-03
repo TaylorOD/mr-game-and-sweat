@@ -12,6 +12,9 @@ paginate_path: /page:num/
 disqus: false
 locale: en_us
 lang: en_us
+newsletter:
+  # Keep this fixed. Older posts belong in the regular feed.
+  launch_cutoff: "2026-12-03T00:00:00Z"
 feed_items: 10
 feed_update_period: daily
 feed_update_frequency: 1
