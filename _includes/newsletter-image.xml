@@ -1,0 +1,4 @@
+{%- assign newsletter_image = include.post.image.path | default: include.post.image -%}
+{%- if newsletter_image and newsletter_image != empty -%}
+<newsletter:image xmlns:newsletter="https://mrgameandsweat.com/newsletter">{{ newsletter_image | absolute_url | xml_escape }}</newsletter:image>
+{%- endif -%}

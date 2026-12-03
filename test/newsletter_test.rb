@@ -24,12 +24,15 @@ class NewsletterTest < Minitest::Test
   end
 
   # Render the actual production template through Jekyll, not a second filter.
-  def build(records = posts, time: NOW, cutoff: CUTOFF)
+  def build(records = posts, time: NOW, cutoff: CUTOFF, feed_name: 'newsletter.xml')
     Dir.mktmpdir('newsletter-test') do |dir|
       source = File.join(dir, 'source')
       destination = File.join(dir, 'built')
       FileUtils.mkdir_p(File.join(source, '_posts'))
       FileUtils.cp(File.join(ROOT, 'newsletter.xml'), source)
+      FileUtils.cp(File.join(ROOT, 'feed.xml'), source)
+      FileUtils.mkdir_p(File.join(source, '_includes'))
+      FileUtils.cp(File.join(ROOT, '_includes/newsletter-image.xml'), File.join(source, '_includes'))
       records.each do |record|
         data = record.reject { |key, _| %w[slug body].include?(key) }
         filename = "#{record.fetch('date')[0, 10]}-#{record.fetch('slug')}.md"
@@ -44,7 +47,7 @@ class NewsletterTest < Minitest::Test
         'newsletter' => { 'launch_cutoff' => cutoff }
       )
       Jekyll::Site.new(config).process
-      File.read(File.join(destination, 'newsletter.xml'))
+      File.read(File.join(destination, feed_name))
     end
   end
 
@@ -141,4 +144,35 @@ class NewsletterTest < Minitest::Test
                        'body' => 'Backfill remains excluded even with a recent date.')
     assert_empty items(build([record]))
   end
+  def test_article_images_use_absolute_urls_and_skip_missing_images
+    records = posts.select { |post| post.fetch('slug') == 'new-review' }
+    [
+      ['assets/images/example.jpg', 'https://mrgameandsweat.com/assets/images/example.jpg'],
+      ['https://images.example.com/game.jpg?a=1&b=2', 'https://images.example.com/game.jpg?a=1&b=2'],
+      [{ 'path' => '/assets/images/example.jpg' }, 'https://mrgameandsweat.com/assets/images/example.jpg']
+    ].each do |image, expected|
+      records.first['image'] = image
+      xml = REXML::Document.new(build(records))
+      assert_equal expected, xml.get_elements('rss/channel/item/newsletter:image').first.text
+    end
+    [nil, ''].each do |image|
+      records.first['image'] = image
+      assert_empty REXML::Document.new(build(records)).get_elements('rss/channel/item/newsletter:image')
+    end
+  end
+
+  def test_atom_feed_keeps_article_identity_content_and_image
+    record = posts.find { |post| post.fetch('slug') == 'new-review' }
+    record['image'] = '/assets/images/example.jpg'
+    xml = REXML::Document.new(build([record], feed_name: 'feed.xml'))
+    entry = xml.get_elements('feed/entry').first
+    assert_equal 'https://mrgameandsweat.com/new-review/', entry.elements['link'].attributes['href']
+    assert_equal Time.iso8601(record.fetch('date')), Time.iso8601(entry.elements['published'].text)
+    assert_equal 'https://mrgameandsweat.com/new-review', entry.elements['id'].text
+    assert_includes entry.elements['content'].text, 'FULL ARTICLE'
+    assert_includes entry.elements['summary'].text, 'A short review'
+    assert_equal 'https://mrgameandsweat.com/assets/images/example.jpg', entry.elements['newsletter:image'].text
+    assert_equal entry.elements['newsletter:image'].text, entry.elements['media:content'].attributes['url']
+  end
+
 end
