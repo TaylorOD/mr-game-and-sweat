@@ -54,6 +54,37 @@ async function run(base) {
     await context.close();
   }
 
+  await test('newsletter RSS has stable item metadata and short excerpts', async (page) => {
+    const response = await page.goto(base + '/newsletter.xml');
+    assert.strictEqual(response.status(), 200);
+    const xml = await response.text();
+    const feed = await page.evaluate((source) => {
+      const doc = new DOMParser().parseFromString(source, 'application/xml');
+      return {
+        invalid: !!doc.querySelector('parsererror'),
+        version: doc.documentElement.getAttribute('version'),
+        items: [...doc.querySelectorAll('item')].map((item) => ({
+          id: item.querySelector('guid')?.textContent,
+          link: item.querySelector('link')?.textContent,
+          date: item.querySelector('pubDate')?.textContent,
+          description: item.querySelector('description')?.textContent,
+        })),
+      };
+    }, xml);
+    assert.strictEqual(feed.invalid, false);
+    assert.strictEqual(feed.version, '2.0');
+    assert.strictEqual(new Set(feed.items.map((item) => item.id)).size, feed.items.length);
+    for (const item of feed.items) {
+      assert.ok(item.id);
+      assert.ok(item.link.startsWith('https://mrgameandsweat.com/'));
+      assert.ok(Number.isFinite(Date.parse(item.date)));
+      assert.ok(item.description.length <= 320);
+    }
+    assert.ok(!xml.includes('<content:encoded>'));
+    fs.mkdirSync('newsletter-screenshots', { recursive: true });
+    await page.screenshot({ path: 'newsletter-screenshots/feed.png', fullPage: true });
+  });
+
   for (const [name, width, height] of [['desktop', 1440, 1000], ['phone', 390, 844], ['small-phone', 320, 740]]) {
     await test(`newsletter is usable on ${name}`, async (page) => {
       await page.setViewportSize({ width, height });

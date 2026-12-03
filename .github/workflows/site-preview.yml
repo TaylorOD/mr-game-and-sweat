@@ -33,3 +33,16 @@ jobs:
           name: newsletter-screenshots
           path: newsletter-screenshots
           if-no-files-found: ignore
+
+  newsletter:
+    runs-on: ubuntu-latest
+    env:
+      BUNDLE_GEMFILE: test/fixtures/newsletter/Gemfile
+    steps:
+      - uses: actions/checkout@v4
+      # Use the runner's Ruby. This repo only allows GitHub owned actions.
+      - run: ruby --version
+      - run: sudo gem install bundler -v 2.6.9 --no-document
+      - run: bundle config set --local path vendor/bundle
+      - run: bundle install
+      - run: bundle exec ruby test/newsletter_test.rb
