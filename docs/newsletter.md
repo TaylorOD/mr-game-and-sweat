@@ -42,10 +42,42 @@ Do not activate against an untested historical feed. If Brevo cannot reliably ex
 
 Review bounces, complaints, quota, and subscriber count regularly. Keep suppression/unsubscribe state in Brevo; do not re-import unsubscribed people. Pause the integration before feed changes or content migrations. Use the same stable article URLs and original publication timestamps. Keep passwords, verification codes, API keys, subscriber exports, and account screenshots out of this repository.
 
-## Validation status
+## Earlier validation status
 
-Local helper, security-log, and 599-post validation passed. The PR CI Jekyll build, site checks, and desktop/phone browser checks also passed on the first commit. Screenshot inspection caught a contrast issue that was corrected to use the site’s dark-theme tokens; the corrected desktop/phone screenshots were reviewed and attached to PR #129. All CI checks passed on the screenshot commit. The hosted form successfully sent a confirmation email to the owner-approved inbox, kept the newsletter list empty before confirmation, and added the contact after the confirmation link succeeded. The website PR is not deployed. Gmail accepted an unsubscribe request from the confirmation email, but Brevo still showed the contact subscribed: suppression has NOT passed. Sample campaign delivery, campaign unsubscribe, automatic RSS mapping, and backfill tests remain pending. Brevo campaign creation stopped responding to browser clicks and screenshots; the RSS integration remains disabled with manual sending selected. This document intentionally records incomplete checks rather than claiming production readiness.
+Local helper, security-log, and 599-post validation passed. The PR CI Jekyll build, site checks, and desktop/phone browser checks also passed on the first commit. Screenshot inspection caught a contrast issue that was corrected to use the site’s dark-theme tokens; the corrected desktop/phone screenshots were reviewed and attached to PR #129. All CI checks passed on the screenshot commit. The hosted form successfully sent a confirmation email to the owner-approved inbox, kept the newsletter list empty before confirmation, and added the contact after the confirmation link succeeded. At that stage, the website PR was not deployed. Gmail accepted an unsubscribe request from the confirmation email, but Brevo still showed the contact subscribed: suppression had not passed. Sample campaign delivery and campaign unsubscribe were still pending. See the verification below for the later result. Automatic RSS mapping and backfill need their own checks. Brevo campaign creation stopped responding to browser clicks and screenshots; the RSS integration remains disabled with manual sending selected. This document intentionally records incomplete checks rather than claiming production readiness.
 
-## December 3 update
+## December 3 signup update
 
-The owner approved the collapsible sidebar. Desktop and phone layouts were inspected, including a 320 pixel viewport. The dot variant of the owner Gmail address received the website signup confirmation, and its link returned a successful subscription message. Weekly sending remains inactive. The fake postal footer was removed, and a valid address, campaign delivery, unsubscribe suppression, and historical feed checks are still required before sending.
+The owner approved the collapsible sidebar. Desktop and phone layouts were inspected, including a 320 pixel viewport. The dot variant of the owner Gmail address received the website signup confirmation, and its link returned a successful subscription message. Weekly sending remains inactive. The fake postal footer was removed. At this point, a valid address, campaign delivery, unsubscribe suppression, and historical feed checks were still required before sending.
+
+## December 3 unsubscribe verification
+
+Campaign unsubscribe and suppression passed in the existing Mrgameandsweat account. All times below are America/Denver on December 3, 2026.
+
+### Actual newsletter and suppression
+
+1. Before testing, contact #3, the owner mailbox with a dot after `mr`, was subscribed to email campaigns, belonged to list #3, and had received zero campaigns.
+2. Campaign #6 used the saved newsletter template #5 without changing its footer. Its only recipient was that exact contact. Gmail received it at 2:15 p.m., and Brevo recorded delivery. This was a normal campaign sent manually, not a preview test or signup confirmation. The RSS item section was empty because no feed parameters were supplied. This did not test feed mapping.
+3. The Unsubscribe link in the received message opened Brevo’s page for that exact address. After submitting it, Brevo recorded “Unsubscribed from Email campaign” for campaign #6 at 2:16 p.m. The contact’s Preferences showed Email campaigns as Blocklisted. The campaign report showed one recipient and one unsubscribe.
+4. Campaign #7 duplicated the same single recipient after the unsubscribe. Saving recipients displayed “Some of your selected contacts were excluded as they are currently blocklisted.” The editor still displayed one selected recipient, so that count alone was not accepted as proof.
+5. A manual send attempt for #7 finished Suspended at 2:17 p.m. with zero recipients. Gmail had no matching followup message. The remaining email allowance stayed at 298. The exclusion message, retained blocklist state, and zero recipient send result establish suppression. The suspended campaign was left as evidence and was not resumed.
+
+### Received email headers
+
+Gmail’s Show original confirmed `X-Mailin-Campaign: 6`, the exact test recipient, a `List-Unsubscribe` header with both mailto and HTTPS destinations, and `List-Unsubscribe-Post: List-Unsubscribe=One-Click`. Both unsubscribe headers appeared in the DKIM signed header list. Gmail reported SPF, DKIM, and DMARC as PASS for the Brevo sender. Recipient tokens and full raw headers are kept out of this repository.
+
+The body link was exercised. Gmail’s separate header unsubscribe action was inspected but not independently exercised from a subscribed state. Nobody was resubscribed to repeat that path.
+
+### Earlier mismatch and duplicate mailbox cleanup
+
+Contact #1, the owner mailbox without the dot, recorded an unsubscribe from the transactional confirmation on November 14. Its transactional mail was Blocklisted, but email campaigns were still Subscribed and it remained on the newsletter list. That explains the earlier Gmail and Brevo mismatch.
+
+The duplicate owner record was manually blocklisted for email campaigns too, so the other spelling cannot keep receiving this newsletter. No email was sent to that record. Both contact records and their suppression history remain. Contact #3 remains blocklisted for campaigns. Its transactional preference was left unchanged.
+
+### Remaining launch work
+
+No unsubscribe template or header configuration fix was needed. Brevo already supplied the campaign link and headers. The weekly digest integration was checked and still showed Disabled. No automatic sends were enabled, no suppression records were deleted, and the postal footer was not changed.
+
+An approved postal address and the separate feed mapping and historical content checks remain launch requirements. This result verifies campaign suppression only. Preview delivery or a success page alone is not a substitute for this check.
+
+Brevo documents [campaign recipient exclusion](https://help.brevo.com/hc/en-us/articles/4413566705298-Create-and-send-an-email-campaign), [channel specific blocklists](https://help.brevo.com/hc/en-us/articles/5311015528594-View-your-blocklisted-contacts-unsubscriptions-complaints-hard-bounces), and [unsubscribe headers](https://help.brevo.com/hc/en-us/articles/19100260472850-FAQs-About-list-unsubscribe-and-list-help-headers-in-emails).
