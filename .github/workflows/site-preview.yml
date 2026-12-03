@@ -40,8 +40,8 @@ jobs:
       BUNDLE_GEMFILE: test/fixtures/newsletter/Gemfile
     steps:
       - uses: actions/checkout@v4
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.3'
-          bundler-cache: true
+      # Use the runner's Ruby. This repo only allows GitHub owned actions.
+      - run: ruby --version
+      - run: bundle config set --local path vendor/bundle
+      - run: bundle install
       - run: bundle exec ruby test/newsletter_test.rb
