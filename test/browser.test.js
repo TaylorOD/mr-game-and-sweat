@@ -54,13 +54,16 @@ async function run(base) {
     await context.close();
   }
 
-  for (const [name, width, height] of [['desktop', 1440, 1000], ['phone', 390, 844]]) {
+  for (const [name, width, height] of [['desktop', 1440, 1000], ['phone', 390, 844], ['small-phone', 320, 740]]) {
     await test(`newsletter is usable on ${name}`, async (page) => {
       await page.setViewportSize({ width, height });
       await page.goto(base);
       const toggle = page.locator('.newsletter-toggle');
       const panel = page.locator('#newsletter-panel');
       assert.strictEqual(await panel.isVisible(), false);
+      const tabBox = await toggle.boundingBox();
+      const chatBox = await page.locator('.mgs-chat-bubble').boundingBox();
+      assert.ok(tabBox.x + tabBox.width <= chatBox.x || tabBox.y + tabBox.height <= chatBox.y, 'Newsletter toggle overlaps chat');
       await toggle.click();
       assert.strictEqual(await toggle.getAttribute('aria-expanded'), 'true');
       assert.strictEqual(await page.locator('#EMAIL').evaluate(e => e === document.activeElement), true);
