@@ -139,3 +139,13 @@ Brevo pulls at most ten items per campaign, and the existing template displays u
 Jekyll 3.10 fixture tests passed with 9 cases and 63 assertions. Existing helper, error logging and 796 post checks passed. The local site build passed checks for 860 pages, and all 25 browser checks passed, including the RSS check and desktop, phone and small phone signup checks. The local build supplied the existing live site description because GitHub Pages supplies that repository metadata in CI. No site copy was changed for this.
 
 The generated newsletter feed currently has zero items because all current posts precede the cutoff. It was inspected in Chrome before pushing. The PR includes a screenshot of that real built feed, not a Brevo account screenshot. CI results are recorded in the PR.
+
+## December 3 email photos
+
+The real Atom integration created draft campaign #8 automatically. Its first received sample had the correct article titles and links but no excerpts. The saved template now uses `SUMMARY` when `DESCRIPTION` is absent. It also includes the existing site logo and a linked article image. The footer is unchanged.
+
+Brevo imported the names of the Atom media tags but dropped their URL attributes. Both feeds now expose the image URL as `newsletter:image`, which maps to `item.NEWSLETTER_IMAGE`. The regular Atom feed keeps its existing ten articles, IDs, original publication dates, edit dates, full bodies and summaries. The newsletter RSS feed keeps its cutoff and backfill exclusions. Missing images produce no image block.
+
+The saved template source is `docs/newsletter/weekly-digest.html`. Copy it into Brevo template #5 when changing the design. Local desktop and phone screenshots in `docs/newsletter/screenshots` verify the design using real article content. They are design checks, not proof of Brevo delivery. A new scheduled run is still required to verify the new image field in received mail.
+
+Inbox sender icons are separate from the email body. The current Gmail sender is rewritten to a Brevo domain. A subscriber facing brand icon needs an authenticated sender domain and the receiving provider's support. No plan or sender domain was changed.
