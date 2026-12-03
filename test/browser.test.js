@@ -54,6 +54,43 @@ async function run(base) {
     await context.close();
   }
 
+  for (const [name, width, height] of [['desktop', 1440, 1000], ['phone', 390, 844], ['small-phone', 320, 740]]) {
+    await test(`newsletter is usable on ${name}`, async (page) => {
+      await page.setViewportSize({ width, height });
+      await page.goto(base);
+      const toggle = page.locator('.newsletter-toggle');
+      const panel = page.locator('#newsletter-panel');
+      assert.strictEqual(await panel.isVisible(), false);
+      const tabBox = await toggle.boundingBox();
+      const chatBox = await page.locator('.mgs-chat-bubble').boundingBox();
+      assert.ok(tabBox.x + tabBox.width <= chatBox.x || tabBox.y + tabBox.height <= chatBox.y, 'Newsletter toggle overlaps chat');
+      await toggle.click();
+      assert.strictEqual(await toggle.getAttribute('aria-expanded'), 'true');
+      assert.strictEqual(await page.locator('#EMAIL').evaluate(e => e === document.activeElement), true);
+      const form = page.locator('#sib-form');
+      assert.strictEqual(await form.count(), 1);
+      assert.ok((await form.getAttribute('action')).startsWith('https://2096c721.sibforms.com/serve/'));
+      assert.strictEqual(await form.locator('[name="email_address_check"]').count(), 1);
+      await page.locator('#EMAIL').fill('invalid');
+      assert.strictEqual(await page.locator('#EMAIL').evaluate(e => e.checkValidity()), false);
+      await page.keyboard.press('Escape');
+      assert.strictEqual(await panel.isVisible(), false);
+      assert.strictEqual(await toggle.evaluate(e => e === document.activeElement), true);
+      await toggle.click();
+      assert.strictEqual(await page.locator('#EMAIL').inputValue(), 'invalid');
+      await page.locator('.newsletter-close').click();
+      assert.strictEqual(await panel.isVisible(), false);
+      await toggle.click();
+      await page.locator('#EMAIL').fill('');
+      await page.locator('#EMAIL').blur();
+      await page.locator('.newsletter').scrollIntoViewIfNeeded();
+      const box = await form.boundingBox();
+      assert.ok(box.x >= 0 && box.x + box.width <= width, 'Form overflows the viewport');
+      fs.mkdirSync('newsletter-screenshots', { recursive: true });
+      await page.screenshot({ path: `newsletter-screenshots/${name}.png` });
+    });
+  }
+
   await test('home page lists reviews and links to one', async (page) => {
     await page.goto(base);
     assert.ok((await page.locator('.card').count()) >= 10, 'Not enough cards');
