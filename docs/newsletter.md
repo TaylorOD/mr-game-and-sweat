@@ -10,20 +10,23 @@ The newsletter uses Brevo Free. Mailchimp was closed on November 14, 2026.
 - Double confirmation email is selected using Brevo's double opt-in template. Only confirmed contacts may join the list.
 - Sender: `Mr. Game and Sweat`, `mrgameandsweat@gmail.com` (verified).
 - Gmail cannot be authenticated as a domain you own. Brevo warns about freemail deliverability. A future custom-domain sender requires DNS authentication and sender verification.
-- The fake postal footer was removed. A valid postal address is still needed in Brevo before subscriber sending can be enabled. Do not put that address in this public repository.
 - `_includes/newsletter.html` contains only the public form endpoint, Brevo validation hooks, locale, and the `email_address_check` honeypot. No API key is needed.
 - `_layouts/default.html` displays one signup form per page; styling is in `assets/css/custom.css`. The signup starts collapsed as an Email updates tab. `assets/js/newsletter.js` handles opening, closing, Escape, and focus. On phones it sits at the lower left, away from the chat button. With JavaScript off, the inline form and hosted signup link remain available.
 - Keep the entire public embed configuration together when regenerating a form. Do not reuse Mailchimp identifiers or spam fields.
 
+The postal footer is managed in Brevo. The owner requested that it stay unchanged during the December 3 activation. Do not put a postal address in this public repository.
+
 ## Sending and limits
 
-Automatic sending is OFF. The draft RSS integration is named `Mr. Game and Sweat weekly digest`.
-Approved cadence: Sunday 9 a.m. America/Denver. Manual campaign sending is selected and the integration is saved inactive.
+Automatic sending is ON in the existing integration `Mr. Game and Sweat weekly digest` (#444023). The saved schedule is Sunday 9 a.m. America/Denver, using `https://mrgameandsweat.com/newsletter.xml`, subscriber list #3 and saved template #5. Activation and saved settings were verified on December 3, 2026 at about 5:32 p.m. America/Denver.
+
+The protected feed currently has zero eligible articles. The main list has zero eligible recipients because its two existing owner records are unsubscribed. Those preferences remain unchanged. Automatic photo import and the provider duplicate checks below are still unverified.
+
 Free costs $0, includes Brevo branding and 300 total sends/day (including confirmations/tests). A campaign over 300 recipients does not automatically reach everyone; monitor list size and remaining quota before activation. Do not start a paid trial or upgrade without approval.
 
 ## Feed and backfill
 
-Use `/newsletter.xml` for the digest after this change is deployed and checked in Brevo. The regular `/feed.xml` stays available for feed readers. It is an Atom feed with full articles, published dates and edit dates.
+The digest now uses `/newsletter.xml`. It is deployed and selected in Brevo, but its first nonempty automatic campaign is still unverified. The regular `/feed.xml` stays available for feed readers. It is an Atom feed with full articles, published dates and edit dates.
 
 The newsletter feed is RSS 2.0. It includes reviews and guides with an original `date` at or after `newsletter.launch_cutoff` in `_config.yml`. The cutoff is December 3, 2026 at 00:00 UTC. This is an eligibility boundary, not an activation date. Keep it fixed. Moving it backward can expose old posts.
 
@@ -37,7 +40,7 @@ The feed uses `date` for `pubDate`, never `added`, `last_modified_at`, or build 
 
 The GUID defaults to the article's absolute URL. Keep URLs stable. Before changing a URL, set `newsletter_id` to its previous GUID and keep it forever. A redirect alone does not preserve feed identity. Do not reuse an ID for another article.
 
-The feed keeps eligible articles so a late check does not silently lose them. It is not a record of sent articles. Stable IDs and publication dates do not prove that Brevo sends an article only once. Keep manual sending and the integration inactive until the provider checks below pass.
+The feed keeps eligible articles so a late check does not silently lose them. It is not a record of sent articles. Stable IDs and publication dates do not prove that Brevo sends an article only once. The owner requested automatic sending on December 3. The provider checks below still distinguish completed checks from remaining gaps.
 
 ## Required launch checks
 
@@ -94,9 +97,9 @@ An approved postal address and the separate feed mapping and historical content 
 
 Brevo documents [campaign recipient exclusion](https://help.brevo.com/hc/en-us/articles/4413566705298-Create-and-send-an-email-campaign), [channel specific blocklists](https://help.brevo.com/hc/en-us/articles/5311015528594-View-your-blocklisted-contacts-unsubscriptions-complaints-hard-bounces), and [unsubscribe headers](https://help.brevo.com/hc/en-us/articles/19100260472850-FAQs-About-list-unsubscribe-and-list-help-headers-in-emails).
 
-## Digest checks on December 3, 2026
+## Digest checks before the received email tests
 
-### Current feed and integration
+### Feed and integration before testing
 
 The live Atom feed returned HTTP 200 with ten entries and full article bodies. Its channel updated timestamp changed with the site build. The newest entries were the December 2 headphones guide and Primordia review.
 
@@ -124,7 +127,9 @@ Verified in fixtures: rebuilding without a content change produces identical XML
 
 Verified in fixtures: a week without publication leaves the feed unchanged. An empty site or a site with only backfill produces valid RSS with zero items. [Brevo documents skipping campaign creation when there are no new feed updates](https://help.brevo.com/hc/en-us/articles/360013130059-RSS-Campaign-integration-Automatically-share-your-blog-posts-with-your-subscribers). That behavior has not been observed in this account.
 
-### Before activation
+### Original launch verification plan
+
+This was the plan before the owner requested activation. The current settings are recorded above, and the final checks are recorded below.
 
 1. Deploy the feed, verify its live XML, then load it in the existing integration. Keep manual sending selected and save it inactive. Do not point Brevo at a PR URL or test fixtures.
 2. Confirm the template maps `items`, `TITLE`, `LINK`, `DESCRIPTION` and `PUBDATE` from the actual feed. The older preview JSON check does not prove this mapping.
@@ -148,4 +153,32 @@ Brevo imported the names of the Atom media tags but dropped their URL attributes
 
 The saved template source is `docs/newsletter/weekly-digest.html`. Copy it into Brevo template #5 when changing the design. Local desktop and phone screenshots in `docs/newsletter/screenshots` verify the design using real article content. They are design checks, not proof of Brevo delivery. A new scheduled run is still required to verify the new image field in received mail.
 
-Inbox sender icons are separate from the email body. The current Gmail sender is rewritten to a Brevo domain. A subscriber facing brand icon needs an authenticated sender domain and the receiving provider's support. No plan or sender domain was changed.
+Inbox sender icons are separate from the email body. The current Gmail sender is rewritten to a Brevo domain. BIMI branding needs an authenticated sender domain and the receiving provider's support. Some apps also use contact photos or Gravatar. [Spark documents those avatar sources](https://sparkmailapp.com/help/manage-your-inbox/avatars-in-spark). No sender icon, plan or sender domain was changed.
+
+## December 3 received digest checks
+
+The existing integration #444023 created draft #8 automatically at 4:03 p.m. America/Denver from the live Atom feed. No preview JSON was supplied for that automatic draft. Samples went only to the owner's Gmail mailbox through its newsletter test alias. The temporary test list was separate from the subscriber list.
+
+The 4:31 p.m. sample contained five correct titles and article links. It exposed a missing excerpt mapping. After adding the Atom SUMMARY fallback, the 4:33 p.m. sample contained all five real excerpts. The 4:43 p.m. sample also displayed the site logo. All five tracked article links were opened and landed on the matching live articles. Brevo test links expire after 30 minutes, so later expiry is not a production link failure.
+
+The received sender name was Mr. Game and Sweat. The actual From address was rewritten to a Brevo sending domain. Reply To was mrgameandsweat@gmail.com. The received desktop body is shown in [this cropped screenshot](newsletter/screenshots/received-text-desktop.jpg). It predates the photo field fix and does not prove photo delivery.
+
+The saved template #5 matches the checked in HTML, including the logo, SUMMARY fallback and conditional NEWSLETTER_IMAGE block. The postal footer matches the original. No plan was purchased and no unsubscribe state was changed.
+
+The image feed change passed 11 fixture tests with 79 assertions, helper tests, logging tests, 796 post checks and the 860 page site build. PR #132 passed its build and browser checks before merging. The deployed Atom feed contains ten image URL fields. All five image URLs used by the design returned image/jpeg. Local desktop and phone views were inspected before pushing. Those screenshots verify the design, not automatic image delivery.
+
+### Separate received photo layout check
+
+At 5:24 p.m. the owner mailbox received a separate layout sample with all five article photos and the smaller site logo. The content and image URLs came from the live Atom feed, but were supplied manually for this sample. This verifies image delivery and desktop appearance only. It does not count as automatic feed mapping. Gmail loaded all six images. The phone design screenshot remains a browser viewport check, not a physical phone mail client test.
+
+Draft #8 was temporarily given this rendered content for the layout sample, then restored to its dynamic HTML. The restored editor matched the original exactly. Saved template #5 stayed dynamic throughout. The received layout is shown in [this cropped Gmail screenshot](newsletter/screenshots/received-photos-desktop.jpg).
+
+### Final saved settings and remaining checks
+
+The existing integration #444023 was saved Active with automatic campaign sending on. Reopening its settings confirmed Sunday at 09:00 America/Denver, source https://mrgameandsweat.com/newsletter.xml, subscriber list Mr. Game and Sweat (#3), and RSS Default Template EN (#5). Brevo displayed December 6 at 09:00 as the next scheduled campaign time. The sender name, Gmail sender selection and reply address remained unchanged. The footer was preserved and no plan was purchased.
+
+The temporary Thursday 17:30 check did not produce another draft by 5:32 p.m. No new provider error email appeared. Only draft #8 remained. That absence does not prove duplicate suppression or explain whether Brevo completed another fetch. The new NEWSLETTER_IMAGE field has not been observed in an automatically created campaign. The separate 5:24 p.m. layout sample does not close that gap.
+
+The production RSS feed returned HTTP 200 with zero items. Its first nonempty campaign therefore remains untested. A real eligible article is needed to finish that check. No article dates, IDs, launch cutoff or backfill markers were changed to force a test. Old article edits, repeated sending and a later quiet week still need provider observation.
+
+The main subscriber list contains two unsubscribed owner records and currently has no eligible recipients. Their suppression history was preserved. The owner test alias remains separate from that list. The inbox sender icon is still unresolved. Adding the logo inside the email does not set that icon.
