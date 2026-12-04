@@ -8,8 +8,9 @@ The newsletter uses Brevo Free. Mailchimp was closed on November 14, 2026.
 - Audience/list: `Mr. Game and Sweat` (created empty; no subscriber imports).
 - Form: `Mr. Game and Sweat newsletter`.
 - Double confirmation email is selected using Brevo's double opt-in template. Only confirmed contacts may join the list.
-- Sender: `Mr. Game and Sweat`, `mrgameandsweat@gmail.com` (verified).
-- Gmail cannot be authenticated as a domain you own. Brevo warns about freemail deliverability. A future custom-domain sender requires DNS authentication and sender verification.
+- Sender: `Mr. Game and Sweat`, `newsletter@mrgameandsweat.com` (verified).
+- The domain is authenticated in Brevo with two DKIM CNAME records and DMARC monitoring. The template and weekly integration both use this sender. Replies go to `mrgameandsweat@gmail.com`.
+- Name.com forwards `newsletter@mrgameandsweat.com` to the owner Gmail mailbox for free. The forwarding rule is saved, but receipt through that rule has not been independently tested.
 - `_includes/newsletter.html` contains only the public form endpoint, Brevo validation hooks, locale, and the `email_address_check` honeypot. No API key is needed.
 - `_layouts/default.html` displays one signup form per page; styling is in `assets/css/custom.css`. The signup starts collapsed as an Email updates tab. `assets/js/newsletter.js` handles opening, closing, Escape, and focus. On phones it sits at the lower left, away from the chat button. With JavaScript off, the inline form and hosted signup link remain available.
 - Keep the entire public embed configuration together when regenerating a form. Do not reuse Mailchimp identifiers or spam fields.
@@ -184,3 +185,19 @@ The production RSS feed returned HTTP 200 with zero items. Its first nonempty ca
 The main subscriber list contains two unsubscribed owner records and currently has no eligible recipients. Their suppression history was preserved. The owner test alias remains separate from that list. The inbox sender icon is still unresolved. Adding the logo inside the email does not set that icon.
 
 When a real eligible article is published, inspect the new automatically generated campaign and send an approved owner test without editing its content or parameters. Compare its title, excerpt, link and photo with the live RSS item. That is the remaining feed mapping check.
+
+## December 4 domain sender and inbox logo
+
+The owner approved four DNS records for Brevo. Name.com now has the ownership TXT record, both Brevo DKIM CNAME records and a DMARC monitoring record with `p=none`. The existing website records were preserved. Brevo confirmed that the domain is authenticated and the new sender is verified.
+
+Saved template #5 and integration #444023 now send as Mr. Game and Sweat from `newsletter@mrgameandsweat.com`, with replies going to `mrgameandsweat@gmail.com`. The integration remains Active with automatic sending on Sunday at 09:00 America/Denver. Its feed, subscriber list, template and footer were preserved.
+
+At 11:30 a.m. America/Denver, the owner mailbox received a template test from the new address. Gmail Show original reported SPF PASS, DKIM PASS for mrgameandsweat.com and DMARC PASS. The From address was no longer rewritten to a Brevo domain. The screenshot below includes only the authentication results, with recipient details and raw headers excluded.
+
+![Received email authentication results](newsletter/screenshots/sender-authentication.jpg)
+
+The owner supplied a phone screenshot showing the site logo beside this received email in their inbox. This verifies the requested icon in that inbox. It does not establish which avatar source the app used or guarantee the same result in every mail provider. The private phone screenshot was not added to the repository.
+
+No certificate, subscription or plan was purchased. No BIMI record or Apple branding account was configured. The owner declined paid logo certification. The inbox icon worked after the domain sender change without that purchase.
+
+This sample tested sender identity and authentication only. It had no feed item parameters and does not close the earlier automatic photo import or first nonempty production feed checks.
