@@ -182,3 +182,5 @@ The temporary Thursday 17:30 check did not produce another draft by 5:32 p.m. No
 The production RSS feed returned HTTP 200 with zero items. Its first nonempty campaign therefore remains untested. A real eligible article is needed to finish that check. No article dates, IDs, launch cutoff or backfill markers were changed to force a test. Old article edits, repeated sending and a later quiet week still need provider observation.
 
 The main subscriber list contains two unsubscribed owner records and currently has no eligible recipients. Their suppression history was preserved. The owner test alias remains separate from that list. The inbox sender icon is still unresolved. Adding the logo inside the email does not set that icon.
+
+When a real eligible article is published, inspect the new automatically generated campaign and send an approved owner test without editing its content or parameters. Compare its title, excerpt, link and photo with the live RSS item. That is the remaining feed mapping check.
