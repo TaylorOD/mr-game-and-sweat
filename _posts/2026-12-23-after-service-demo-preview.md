@@ -9,7 +9,7 @@ steam_appid: 5799720
 excerpt: "Restaurant cleanup without a timer sounds promising for an easy workout, but the controls still need a real test."
 ---
 
-**The demo was provided free of charge through Steam Curator Connect.**
+**The demo was provided free of charge through Steam Curator Connect.** It is also available as a public free demo on Steam.
 
 **This is a research based demo preview, prepared with AI assistance from the Steam listing. We have not played or tested it. It covers the demo only, not the unreleased full game.**
 
@@ -29,7 +29,7 @@ The lack of time pressure sounds useful for an easy workout. I'd rather be able 
 
 I still wouldn't recommend it for exercise based on that alone. Picking up small objects could require precise aiming, and we haven't checked the camera or how much reading is involved. A calm setting doesn't answer those questions.
 
-Controller support needs confirmation in the demo itself. We also haven't verified whether menus can be used without reaching for a mouse. I'd check those things while seated before deciding whether to try it on a bike or treadmill.
+Steam lists partial Xbox controller support. How well that works still needs confirmation in the demo itself. We also haven't verified whether menus can be used without reaching for a mouse. I'd check those things while seated before deciding whether to try it on a bike or treadmill.
 
 Pause behavior and a useful workout session length are also unknown. Four nights doesn't tell us how long a night takes. I wouldn't turn that into a claim about a fifteen minute workout without playing it.
 
