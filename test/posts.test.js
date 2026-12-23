@@ -84,6 +84,16 @@ for (const post of posts) {
     if (!headings.includes(section)) report(file, `missing section ${section}`);
   }
 
+  if (front.assessment_basis === 'research') {
+    for (const key of ['score_gameplay', 'score_treadmill', 'score_computer', 'score_overall']) {
+      if (front[key]) report(file, 'unscored research assessment must not contain ratings');
+    }
+    if (!body.includes('We have not played or tested it.')) report(file, 'missing research limitation');
+    if (!body.includes('AI assistance')) report(file, 'missing assistance disclosure');
+    if (!body.includes('not rated')) report(file, 'missing unscored explanation');
+    continue;
+  }
+
   const categories = [...body.matchAll(/^### Category Score: ([\d.]+) out of 3/gm)].map((m) => m[1]);
   const overall = body.match(/^### Overall Score:.*?([\d.]+) (?:out|our) of 3/m);
   if (categories.length !== 3) report(file, `has ${categories.length} category score lines`);
