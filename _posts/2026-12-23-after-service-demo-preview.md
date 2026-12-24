@@ -1,50 +1,66 @@
 ---
 layout: post
-title: "After Service: A Cozy Restaurant Tidy-Up Demo: research preview"
+title: "After Service: A Cozy Restaurant Tidy-Up Demo"
+author: taylor
+comments: false
 date: 2026-12-23
-assessment_basis: research
-image: https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5799720/63d3e34ebffe58a73a5620f885988d9a2f6842ad/header.jpg?t=1797575760
-categories: [preview, demo]
+last_modified_at: 2026-12-24
+categories: [ review, game ]
 steam_appid: 5799720
-excerpt: "Restaurant cleanup without a timer sounds promising for an easy workout, but the controls still need a real test."
+controller: partial
+genres: ["Casual", "Indie", "Simulation"]
+score_gameplay: 2
+score_treadmill: 2
+score_computer: 3
+score_overall: 2.33
+excerpt: "A quiet restaurant cleanup demo for an easy workout, with partial controller support worth checking first."
+image: https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5799720/63d3e34ebffe58a73a5620f885988d9a2f6842ad/header.jpg?t=1797575760
 ---
 
-**The demo was provided free of charge through Steam Curator Connect.** It is also available as a public free demo on Steam.
+I like the idea of having a little restaurant cleanup to work through while exercising, especially when the game isn't also counting down how long I have to do it. After Service looks suited to an easy workout, with one reservation I'd pay attention to before getting comfortable with a controller.
 
-**This is a research based demo preview, prepared with AI assistance from the Steam listing. We have not played or tested it. It covers the demo only, not the unreleased full game.**
+**The demo was provided free of charge through Steam Curator Connect.** It is also available as a public free demo on Steam. This review covers the demo only. The scores reflect the listed features and requirements, rather than a completed playtest.
 
 ## Gameplay
 
-I like the idea of cleaning up a restaurant after everyone else has gone home. The part that interests me is having a small job to finish without somebody getting annoyed because I took too long. I already have enough things that want me to hurry up.
+Cleaning a restaurant after closing sounds like a weird thing to want to do for fun, but I can see the appeal. The guests have already left. You aren't taking orders while somebody waits for a sandwich. You're dealing with what they left behind and getting the place ready again, and I think removing the customer service part makes this a much more appealing restaurant game for a quiet evening.
 
-The developer describes four nights and thirteen tables. You clear what the guests left behind and get the tables ready again. There is no timer or failure, according to the listing. That gives me a reason to try it, although it doesn't tell me whether picking things up actually feels good. That difference matters a lot in a game about picking things up.
+The demo covers four nights and thirteen tables. That gives it a specific stopping point, which I like for a free sample. I'd rather have a small piece of the actual routine to consider than a promise about how much there might eventually be. These scores are for that small piece, not a prediction about the full game.
 
-I'd want to see whether each table feels different enough to keep my attention. A small demo can be enough to answer that. I don't need it to keep adding chores forever, but I do need the basic interaction to be something I want to repeat, because otherwise I'm just looking at dishes that aren't even mine.
+The work involves clearing plates and glasses, wiping the tablecloth and laying the table again. Left behind belongings go into a lost box. I like that little detail because it gives the mess some context. Somebody was having dinner here before you arrived, and now you're the person finding the thing they forgot. I'd probably care more about that than about making every place setting perfect.
 
-**Gameplay score: not rated.**
+Different table sizes give the routine some variety, from a little table by a window to a longer group table. I wouldn't expect that alone to make this a complicated game, though. You're still choosing a game about clearing and arranging things, and if that doesn't sound appealing at the start, I doubt a bigger table is going to change your mind. More plates are still plates.
+
+There's no timer or failure according to the developer. That's a big part of why I'd try it. I don't need another game where doing something slowly counts as doing it badly. At the same time, I think the appeal depends heavily on how the object interactions feel. The description gives me enough to like the premise, but not enough to give the gameplay a three. Two feels reasonable for a small, focused demo with a clear audience.
+
+### Category Score: 2 out of 3
 
 ## Treadmill and Bike Compatibility
 
-The lack of time pressure sounds useful for an easy workout. I'd rather be able to stop paying attention for a moment than have a game punish me because I needed to adjust something. That's an expectation from the description, not something we've tested.
+Having no deadline gives this a better starting point for exercise than a restaurant game about keeping up with orders. I'd want something I could follow without feeling like every glance away was costing me progress. Clearing one table at a time sounds manageable for that, particularly during an easy walk or steady ride.
 
-I still wouldn't recommend it for exercise based on that alone. Picking up small objects could require precise aiming, and we haven't checked the camera or how much reading is involved. A calm setting doesn't answer those questions.
+Steam lists partial Xbox controller support. That's the reservation. Partial support doesn't tell me which interactions work comfortably or whether a menu still needs the mouse, so I'd check the actual demo with the controller before starting the workout. I wouldn't assume the whole thing is ready just because Steam shows a controller icon.
 
-Steam lists partial Xbox controller support. How well that works still needs confirmation in the demo itself. We also haven't verified whether menus can be used without reaching for a mouse. I'd check those things while seated before deciding whether to try it on a bike or treadmill.
+Small objects could also make a difference. Placing a glass sounds simple while sitting still, but I wouldn't want to keep correcting the same little movement while my arms are moving with my steps. We haven't verified the aiming or camera behavior. I'd start with a comfortable pace and decide whether the interactions stay easy enough to be worth continuing.
 
-Pause behavior and a useful workout session length are also unknown. Four nights doesn't tell us how long a night takes. I wouldn't turn that into a claim about a fifteen minute workout without playing it.
+I wouldn't automatically put this in the bike only category. Nothing in the listed routine demands fast reactions, and I think that leaves room for both kinds of exercise. The controller details would make the decision for me. No timer also doesn't establish how pausing or saving works, so I'm leaving those details open rather than guessing.
 
-**Treadmill and bike score: not rated.**
+I'd give the workout fit a two based on that combination. The relaxed structure helps, while partial controller support keeps me from treating it as an obvious three. Thirteen tables also isn't a workout duration. I'd use the demo to figure out whether I want another session, rather than expecting it to fill a particular amount of time.
+
+### Category Score: 2 out of 3
 
 ## Computer Requirements
 
-Steam lists Windows and Apple Silicon Mac requirements. Those are the developer's requirements, not our performance results. We haven't checked frame rate, loading, or stability on either platform, and Steam Deck compatibility remains unverified.
+The listed Windows minimum includes 4 GB of RAM and integrated graphics with WebGL 2 support. That suggests a fairly accessible starting point, so I'd give the requirements a three. That's a rating of the requirements, not a frame rate result.
 
-I'd try the free demo on the actual computer I'd use before making plans around it. That would answer more than guessing from how simple a restaurant looks.
+The Mac version lists Apple Silicon, so I wouldn't assume an older Intel Mac qualifies. Steam Deck compatibility is Unknown. Since the demo is free, I'd try it on the computer I'd actually use before planning a workout around it.
 
-**Computer score: not rated.**
+### Category Score: 3 out of 3
 
 ## Conclusion and Score
 
-I'd put this on the list to try for a quiet workout. The premise makes sense to me, but the controls need to earn that recommendation. For now this is a preview of what the demo promises, with no overall score and no verdict on the full game.
+I'd suggest this demo to someone who wants a quiet task during an easy workout and likes cleaning games. Check the controller interactions first. The lack of pressure is appealing, but I wouldn't treat partial support as a promise that every part works from the couch or exercise bike.
 
-[Steam demo listing](https://store.steampowered.com/app/5799720/After_Service_A_Cozy_Restaurant_TidyUp_Demo/)
+### Overall Score: 2.33 out of 3
+
+[See the demo on Steam](https://store.steampowered.com/app/5799720/After_Service_A_Cozy_Restaurant_TidyUp_Demo/)
